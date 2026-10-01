@@ -1,0 +1,19 @@
+#!/bin/bash
+
+# omarchy:summary=Handle laptop lid close based on Stay Awake (coffee cup) indicator
+
+STATE_FILE="$HOME/.local/state/omarchy/indicators/stay-awake"
+
+if [[ -f "$STATE_FILE" ]]; then
+  # Coffee cup is ON (Stay Awake active):
+  # Keep screen active, do not lock, do not sleep.
+  # Reconcile external monitors if connected (clamshell mode):
+  omarchy-hyprland-monitor-clamshell
+else
+  # Coffee cup is OFF (Normal mode):
+  # Default behavior: lock the screen and suspend when no external monitors are connected.
+  omarchy-system-lid-close
+  if omarchy-hw-laptop-closed && ! omarchy-hw-external-monitors; then
+    systemctl suspend
+  fi
+fi

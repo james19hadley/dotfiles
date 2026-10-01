@@ -6,6 +6,9 @@ o.bind("SUPER + SPACE", "Switch keyboard layout", "hyprctl switchxkblayout all n
 o.bind("SUPER + SUPER_L", "Omarchy menu", "omarchy-menu toggle", { release = true })
 o.bind("SUPER + SUPER_R", "Omarchy menu", "omarchy-menu toggle", { release = true })
 
+-- Lid close handler tied to the Stay Awake (coffee cup) indicator
+hl.unbind("switch:on:Lid Switch")
+o.bind("switch:on:Lid Switch", nil, "omarchy-lid-close-custom", { locked = true })
 -- Application bindings
 o.bind("SUPER + B", "Browser", "omarchy-launch-browser")
 o.bind("SUPER + SHIFT + B", "Browser (private)", "omarchy-launch-browser --private")
@@ -74,5 +77,4 @@ o.bind("CTRL + ALT + U", "Mouse scroll up", "bash -c 'ydotool scroll -- -15 0'",
 o.bind("CTRL + ALT + I", "Mouse scroll down", "bash -c 'ydotool scroll -- 15 0'", { repeating = true })
 
 o.bind("SUPER + ALT + A", "ADA Quote", "ada quote")
-
 
