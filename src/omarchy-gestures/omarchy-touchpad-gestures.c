@@ -123,9 +123,13 @@ static void adjust_brightness(int delta_percent) {
 }
 
 static void trigger_omarchy_menu(void) {
+    printf("[omarchy-touchpad-gestures] Super tap detected -> omarchy-menu toggle\n");
+    fflush(stdout);
     char *const argv[] = { (char *)"omarchy-menu", (char *)"toggle", NULL };
     pid_t pid;
-    posix_spawnp(&pid, "/usr/share/omarchy/bin/omarchy-menu", NULL, NULL, argv, environ);
+    if (posix_spawnp(&pid, "/usr/bin/omarchy-menu", NULL, NULL, argv, environ) != 0) {
+        posix_spawnp(&pid, "/usr/share/omarchy/bin/omarchy-menu", NULL, NULL, argv, environ);
+    }
 }
 
 int main(int argc, char **argv) {

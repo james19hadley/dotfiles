@@ -1,0 +1,5 @@
+# Keep RTX 3070 (01:00.0/01:00.1) and its PCIe Root Port (00:01.0) out of runtime PM, D3cold, and ASPM
+ACTION=="add|change", SUBSYSTEM=="pci", KERNEL=="0000:00:01.0|0000:01:00.0|0000:01:00.1", ATTR{power/control}="on", ATTR{d3cold_allowed}="0"
+ACTION=="add|change", SUBSYSTEM=="pci", KERNEL=="0000:01:00.0|0000:01:00.1", TEST=="link/l0s_aspm", ATTR{link/l0s_aspm}="0"
+ACTION=="add|change", SUBSYSTEM=="pci", KERNEL=="0000:01:00.0|0000:01:00.1", TEST=="link/l1_aspm", ATTR{link/l1_aspm}="0"
+ACTION=="add|change", SUBSYSTEM=="pci", KERNEL=="0000:01:00.0|0000:01:00.1", TEST=="link/clkpm", ATTR{link/clkpm}="0"

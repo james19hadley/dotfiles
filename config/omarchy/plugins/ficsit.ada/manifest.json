@@ -1,0 +1,40 @@
+{
+  "schemaVersion": 1,
+  "id": "ficsit.ada",
+  "name": "ADA Assistant",
+  "version": "1.0.0",
+  "author": "FICSIT Inc.",
+  "license": "MIT",
+  "description": "FICSIT ADA companion: authentic voice commentary, desktop awareness, and productivity telemetry.",
+  "kinds": ["bar-widget"],
+  "entryPoints": {
+    "barWidget": "Panel.qml"
+  },
+  "barWidget": {
+    "displayName": "ADA",
+    "description": "FICSIT ADA companion bar widget and control dashboard.",
+    "category": "AI",
+    "allowMultiple": false,
+    "defaultSection": "right",
+    "defaults": {
+      "showLabel": true,
+      "refreshIntervalSec": 3
+    },
+    "schema": [
+      {
+        "key": "showLabel",
+        "type": "boolean",
+        "label": "Show text label in status bar",
+        "defaultValue": true
+      },
+      {
+        "key": "refreshIntervalSec",
+        "type": "integer",
+        "label": "Telemetry refresh interval (seconds)",
+        "min": 1,
+        "max": 60,
+        "defaultValue": 3
+      }
+    ]
+  }
+}

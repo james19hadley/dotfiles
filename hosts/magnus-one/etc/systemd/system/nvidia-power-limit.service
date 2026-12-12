@@ -1,0 +1,14 @@
+[Unit]
+Description=Set NVIDIA GPU Power Limit, Clock Lock, and PCIe Stability for Magnus One
+After=multi-user.target nvidia-persistenced.service
+Wants=nvidia-persistenced.service
+
+[Service]
+Type=oneshot
+ExecStart=/usr/bin/nvidia-smi -pl 165
+ExecStart=/usr/bin/nvidia-smi -lgc 210,1650
+ExecStart=/bin/sh -c "if [ -f /sys/bus/pci/devices/0000:00:01.0/power/control ]; then echo on > /sys/bus/pci/devices/0000:00:01.0/power/control; fi"
+RemainAfterExit=yes
+
+[Install]
+WantedBy=multi-user.target

@@ -1,5 +1,11 @@
--- Let XKB handle Super + Space for language switching
+-- Switch keyboard layout with Super + Space (registers combination so Super release won't trigger menu)
 hl.unbind("SUPER + SPACE")
+o.bind("SUPER + SPACE", "Switch keyboard layout", "hyprctl switchxkblayout all next")
+
+-- Omarchy menu on single Super tap (triggers on release only if no other key was pressed)
+o.bind("SUPER + SUPER_L", "Omarchy menu", "omarchy-menu toggle", { release = true })
+o.bind("SUPER + SUPER_R", "Omarchy menu", "omarchy-menu toggle", { release = true })
+
 -- Application bindings
 o.bind("SUPER + B", "Browser", "omarchy-launch-browser")
 o.bind("SUPER + SHIFT + B", "Browser (private)", "omarchy-launch-browser --private")
@@ -36,8 +42,8 @@ o.bind("SUPER + ALT + SHIFT + LEFT", "Move window to prev workspace", hl.dsp.win
 o.bind("SUPER + ALT + SHIFT + H", "Move window to prev workspace", hl.dsp.window.move({ workspace = "r-1" }))
 
 -- Scroll through workspaces with SUPER + scroll
-hl.bind("SUPER", hl.dsp.focus({ workspace = "r+1" }), { mouse = "mouse_down" })
-hl.bind("SUPER", hl.dsp.focus({ workspace = "r-1" }), { mouse = "mouse_up" })
+o.rebind("SUPER + mouse_down", "Next workspace", hl.dsp.focus({ workspace = "r+1" }))
+o.rebind("SUPER + mouse_up", "Previous workspace", hl.dsp.focus({ workspace = "r-1" }))
 
 -- Fullscreen screenshot directly to clipboard
 o.bind("CTRL + PRINT", "Fullscreen screenshot to clipboard", "bash -c 'grim - | wl-copy && notify-send -u low \"📸 Screenshot copied to clipboard\"'")
